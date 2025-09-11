@@ -95,11 +95,10 @@ export function Pagination({
                 )}
                 <button
                   onClick={() => onPageChange(page)}
-                  className={`relative inline-flex items-center px-4 py-2 text-sm font-semibold ring-1 ring-inset ring-[#374151] focus:z-20 focus:outline-offset-0 ${
-                    page === currentPage
-                      ? "z-10 bg-[#3b82f6] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b82f6]"
+                  className={`relative inline-flex items-center px-4 py-2 text-sm font-semibold ring-1 ring-inset ring-[#374151] focus:z-20 focus:outline-offset-0 ${page === currentPage
+                      ? "z-10 bg-[#3b82f6] text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b82f6]"
                       : "text-gray-100 hover:bg-[#252833]"
-                  }`}
+                    }`}
                 >
                   {page}
                 </button>

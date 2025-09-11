@@ -1,8 +1,7 @@
-import NextAuth from 'next-auth'
+import NextAuth from 'next-auth/next'
 import CredentialsProvider from 'next-auth/providers/credentials'
-import type { NextAuthOptions } from 'next-auth'
 
-const authOptions: NextAuthOptions = {
+const authOptions = {
   providers: [
     CredentialsProvider({
       name: 'credentials',
@@ -50,30 +49,32 @@ const authOptions: NextAuthOptions = {
     })
   ],
   callbacks: {
-    async jwt({ token, user, account }) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    async jwt({ token, user, account }: any) {
       if (account && user) {
         return {
           ...token,
-          accessToken: (user as any).accessToken,
-          refreshToken: (user as any).refreshToken,
+          accessToken: user.accessToken,
+          refreshToken: user.refreshToken,
           accessTokenExpires: Date.now() + 15 * 60 * 1000, // 15 minutes
         }
       }
 
       // Return previous token if the access token has not expired yet
-      if (Date.now() < (token as any).accessTokenExpires) {
+      if (Date.now() < token.accessTokenExpires) {
         return token
       }
 
       // Access token has expired, try to update it
       return refreshAccessToken(token)
     },
-    async session({ session, token }) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    async session({ session, token }: any) {
       return {
         ...session,
-        accessToken: (token as any).accessToken,
-        refreshToken: (token as any).refreshToken,
-        error: (token as any).error,
+        accessToken: token.accessToken,
+        refreshToken: token.refreshToken,
+        error: token.error,
       }
     },
   },
@@ -81,10 +82,11 @@ const authOptions: NextAuthOptions = {
     signIn: '/',
   },
   session: {
-    strategy: 'jwt',
+    strategy: 'jwt' as const,
   },
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function refreshAccessToken(token: any) {
   try {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/refresh`, {

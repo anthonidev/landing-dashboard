@@ -43,7 +43,8 @@ export function ExportModal({ isOpen, onClose }: ExportModalProps) {
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/lead/export/csv?${searchParams}`,
         {
           headers: {
-            'Authorization': `Bearer ${session?.accessToken}`,
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            'Authorization': `Bearer ${(session as any)?.accessToken}`,
           },
         }
       )
@@ -72,7 +73,7 @@ export function ExportModal({ isOpen, onClose }: ExportModalProps) {
       onClose()
       setExportStartDate('')
       setExportEndDate('')
-    } catch (error) {
+    } catch {
       setError('Error al descargar el archivo. Inténtalo nuevamente.')
     } finally {
       setIsLoading(false)

@@ -3,7 +3,6 @@
 import {
   useReactTable,
   getCoreRowModel,
-  createColumnHelper,
   flexRender,
   ColumnDef,
 } from "@tanstack/react-table";
@@ -15,72 +14,78 @@ import {
 } from "@heroicons/react/24/outline";
 import { LeadCard } from "./LeadCard";
 
-const columnHelper = createColumnHelper<Lead>();
 
 const columns: ColumnDef<Lead>[] = [
-  columnHelper.accessor("id", {
+  {
+    accessorKey: "id",
     header: "ID",
     cell: (info) => (
       <span className="text-gray-100">
-        {info.getValue()}
+        {info.getValue() as number}
       </span>
     ),
-  }),
-  columnHelper.accessor((row) => `${row.firstName} ${row.lastName}`, {
+  },
+  {
+    accessorFn: (row) => `${row.firstName} ${row.lastName}`,
     id: "fullName",
     header: "Nombre",
     cell: (info) => (
       <span className="font-medium text-gray-100">
-        {info.getValue()}
+        {info.getValue() as string}
       </span>
     ),
-  }),
-  columnHelper.accessor("email", {
+  },
+  {
+    accessorKey: "email",
     header: "Email",
     cell: (info) => (
       <div className="flex items-center gap-2">
         <EnvelopeIcon className="h-4 w-4 text-[#6b7280]" />
         <span className="text-sm text-gray-100">
-          {info.getValue()}
+          {info.getValue() as string}
         </span>
       </div>
     ),
-  }),
-  columnHelper.accessor("phone", {
+  },
+  {
+    accessorKey: "phone",
     header: "Teléfono",
     cell: (info) => (
       <div className="flex items-center gap-2">
         <PhoneIcon className="h-4 w-4 text-[#6b7280]" />
         <span className="text-sm text-gray-100">
-          {info.getValue()}
+          {info.getValue() as string}
         </span>
       </div>
     ),
-  }),
-  columnHelper.accessor("project", {
+  },
+  {
+    accessorKey: "project",
     header: "Proyecto",
     cell: (info) => (
       <span className="inline-flex items-center rounded-md bg-[#1e3a8a]/20 px-2 py-1 text-xs font-medium text-[#60a5fa] ring-1 ring-inset ring-[#60a5fa]/20">
-        {info.getValue()}
+        {info.getValue() as string}
       </span>
     ),
-  }),
-  columnHelper.accessor("message", {
+  },
+  {
+    accessorKey: "message",
     header: "Mensaje",
     cell: (info) => (
       <div className="max-w-xs truncate text-sm text-[#d1d5db]">
-        {info.getValue() || "-"}
+        {(info.getValue() as string) || "-"}
       </div>
     ),
-  }),
-  columnHelper.accessor("createdAt", {
+  },
+  {
+    accessorKey: "createdAt",
     header: "Fecha y Hora",
     cell: (info) => (
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
           <CalendarDaysIcon className="h-4 w-4 text-[#6b7280]" />
           <span className="text-sm text-gray-100">
-            {new Date(info.getValue()).toLocaleDateString("es-ES", {
+            {new Date(info.getValue() as string).toLocaleDateString("es-ES", {
               year: "numeric",
               month: "short",
               day: "numeric",
@@ -88,14 +93,14 @@ const columns: ColumnDef<Lead>[] = [
           </span>
         </div>
         <span className="text-xs text-[#9ca3af] ml-6">
-          {new Date(info.getValue()).toLocaleTimeString("es-ES", {
+          {new Date(info.getValue() as string).toLocaleTimeString("es-ES", {
             hour: "2-digit",
             minute: "2-digit",
           })}
         </span>
       </div>
     ),
-  }),
+  },
 ];
 
 interface LeadsTableProps {

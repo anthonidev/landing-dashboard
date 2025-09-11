@@ -34,7 +34,7 @@ export function LoginModal({ isOpen }: LoginModalProps) {
       if (result?.error) {
         setError('Contraseña incorrecta')
       }
-    } catch (error) {
+    } catch {
       setError('Error al iniciar sesión')
     } finally {
       setIsLoading(false)
@@ -46,14 +46,14 @@ export function LoginModal({ isOpen }: LoginModalProps) {
       <div className="fixed inset-0 bg-black/50" aria-hidden="true" />
       
       <div className="fixed inset-0 flex items-center justify-center p-4">
-        <Dialog.Panel className="w-full max-w-md rounded-lg bg-[#1a1d24] border border-[#2a2d3a] p-6 shadow-xl">
+        <div className="w-full max-w-md rounded-lg bg-[#1a1d24] border border-[#2a2d3a] p-6 shadow-xl">
           <div className="mb-6 text-center">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#1e3a8a]/20">
               <LockClosedIcon className="h-6 w-6 text-[#3b82f6]" />
             </div>
-            <Dialog.Title className="mt-4 text-xl font-semibold text-gray-100">
+            <h2 className="mt-4 text-xl font-semibold text-gray-100">
               Iniciar Sesión
-            </Dialog.Title>
+            </h2>
             <p className="mt-2 text-sm text-[#9ca3af]">
               Ingresa tu contraseña para acceder al dashboard
             </p>
@@ -110,7 +110,7 @@ export function LoginModal({ isOpen }: LoginModalProps) {
               )}
             </button>
           </form>
-        </Dialog.Panel>
+        </div>
       </div>
     </Dialog>
   )

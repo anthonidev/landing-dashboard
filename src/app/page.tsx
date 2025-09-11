@@ -35,6 +35,7 @@ export default function Home() {
 
   const handleClearDateFilter = () => {
     setFilters((prev) => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { startDate, endDate, ...rest } = prev;
       return { ...rest, page: 1 };
     });

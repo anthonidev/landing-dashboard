@@ -8,8 +8,10 @@ export const useLeads = (filters: LeadFilters = {}) => {
   
   return useQuery({
     queryKey: ['leads', filters],
-    queryFn: () => fetchLeads(filters, session?.accessToken),
-    enabled: !!session?.accessToken,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    queryFn: () => fetchLeads(filters, (session as any)?.accessToken),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    enabled: !!(session as any)?.accessToken,
     staleTime: 5 * 60 * 1000, // 5 minutes
     gcTime: 10 * 60 * 1000, // 10 minutes
   })
