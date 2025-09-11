@@ -19,7 +19,7 @@ export function ExportModal({ isOpen, onClose }: ExportModalProps) {
 
   const handleExport = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (!exportStartDate || !exportEndDate) {
       setError('Ambas fechas son requeridas')
       return
@@ -40,7 +40,7 @@ export function ExportModal({ isOpen, onClose }: ExportModalProps) {
       })
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/lead/export/csv?${searchParams}`,
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/lead/export/excel?${searchParams}`,
         {
           headers: {
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -58,12 +58,12 @@ export function ExportModal({ isOpen, onClose }: ExportModalProps) {
       const url = window.URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
-      
+
       // Generate filename with date range
       const startFormatted = new Date(exportStartDate).toLocaleDateString('es-ES').replace(/\//g, '-')
       const endFormatted = new Date(exportEndDate).toLocaleDateString('es-ES').replace(/\//g, '-')
-      link.download = `leads_${startFormatted}_${endFormatted}.csv`
-      
+      link.download = `leads_${startFormatted}_${endFormatted}.xlsx`
+
       document.body.appendChild(link)
       link.click()
       document.body.removeChild(link)
@@ -92,7 +92,7 @@ export function ExportModal({ isOpen, onClose }: ExportModalProps) {
   return (
     <Dialog open={isOpen} onClose={handleClose} className="relative z-50">
       <div className="fixed inset-0 bg-black/50" aria-hidden="true" />
-      
+
       <div className="fixed inset-0 flex items-center justify-center p-4">
         <Dialog.Panel className="w-full max-w-md rounded-lg bg-[#1a1d24] border border-[#2a2d3a] p-6 shadow-xl">
           <div className="flex items-center justify-between mb-6">
@@ -105,7 +105,7 @@ export function ExportModal({ isOpen, onClose }: ExportModalProps) {
                   Exportar Leads
                 </Dialog.Title>
                 <p className="text-sm text-[#9ca3af]">
-                  Descarga los leads en formato CSV
+                  Descarga los leads en formato Excek
                 </p>
               </div>
             </div>
@@ -183,7 +183,7 @@ export function ExportModal({ isOpen, onClose }: ExportModalProps) {
                 ) : (
                   <>
                     <ArrowDownTrayIcon className="mr-2 h-4 w-4" />
-                    Descargar CSV
+                    Descargar Excel
                   </>
                 )}
               </button>
